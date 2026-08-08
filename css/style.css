@@ -1,0 +1,476 @@
+/* ==========================================================
+   POLICES — Google Fonts (remplace les fichiers locaux)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* ==========================================================
+   RESET ET BOX-SIZING
+   ========================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================
+   VARIABLES
+   ========================================================== */
+:root {
+  /* Couleurs */
+  --text: #4a2e1f;
+  --creme: #fbf3e7;
+  --clair: #fffaf3;
+  --gold: #d4a24c;
+  --white: #ffffff;
+
+  /* Structure */
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(74, 46, 31, 0.15);
+
+  /* Polices */
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Fraunces', serif;
+
+  /* Échelle de tailles fluide (clamp) — à réutiliser partout,
+     jamais de font-size en dur ailleurs dans le fichier */
+  --text-sm: clamp(13px, 1.5vw, 15px);
+  --text-base: clamp(15px, 2vw, 17px);
+  --text-lg: clamp(18px, 2.5vw, 22px);
+  --text-xl: clamp(22px, 4vw, 32px);
+  --text-2xl: clamp(28px, 6vw, 48px);
+}
+
+/* ==========================================================
+   BASE — mobile d'abord, aucune media query ici
+   ========================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px; /* hauteur de la navbar fixe mobile */
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+}
+
+a {
+  font-family: var(--font-body);
+}
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  background: var(--clair);
+  border-bottom: 3px solid var(--text);
+  z-index: 1000;
+  padding: 10px 16px;
+}
+
+.nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nav-logo a {
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nav-links a {
+  font-size: var(--text-sm);
+  color: var(--text);
+  text-decoration: none;
+  padding: 4px 8px;
+}
+
+/* À partir de la tablette : logo et liens sur une seule ligne, mieux espacés */
+@media (min-width: 768px) {
+
+  html {
+    scroll-padding-top: 70px; /* hauteur de la navbar fixe desktop */
+  }
+
+  .navbar {
+    height: 70px;
+  }
+
+  .nav-container {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 4px 24px;
+  }
+
+  .nav-links {
+    gap: 24px;
+  }
+}
+
+/* ==========================================================
+   HERO / PRESENTATION
+   ========================================================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--creme);
+  border-bottom: 2px solid var(--text);
+  padding: 170px 20px 40px;
+}
+
+.hero h1 {
+  font-size: var(--text-2xl);
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.hero h2 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 500px;
+  font-size: var(--text-base);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 130px 40px 60px;
+  }
+}
+
+/* ==========================================================
+   NOS PRODUITS — scroll horizontal réservé aux smartphones, mosaïque au-delà
+   ========================================================== */
+.hero-produits {
+  padding: 40px 0;
+}
+
+.hero-produits h2 {
+  text-align: center;
+  font-size: var(--text-xl);
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* Base = scroll horizontal, réservé aux smartphones (jusqu'à 639px) */
+.produits {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* 130px = moitié de la largeur de carte (260px) : permet à la 1re/dernière
+     carte d'atteindre le centre de l'écran, comme demandé */
+  padding: 20px calc(50% - 130px);
+}
+
+.card {
+  display: flex;
+  flex: 0 0 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  min-height: 180px;
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.card h3 {
+  font-size: var(--text-lg);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: var(--text-base);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--text);
+  color: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Au-delà du smartphone (640px de large), le scroll horizontal n'a plus lieu
+   d'être — assez de place pour tout afficher : on passe en mosaïque */
+@media (min-width: 640px) {
+  .produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    flex: initial;   /* annule la largeur fixe du mode scroll */
+    scroll-snap-align: none;
+  }
+}
+
+/* ==========================================================
+   GALERIE
+   ========================================================== */
+.galerie {
+  background-image: url('../assets/images/background.webp');
+  background-size: cover;
+  background-position: center;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 4px solid var(--text);
+  border-bottom: 4px solid var(--text);
+  padding: 40px 20px;
+  margin-top: 20px;
+}
+
+.galerie h2 {
+  color: var(--white);
+  font-size: var(--text-xl);
+}
+
+/* Mosaïque type "mur de photos" — colonnes fluides plutôt que des paliers
+   fixes (column-count), pour ne jamais déborder entre deux breakpoints */
+.galerie-grid {
+  columns: 260px;       /* largeur cible par colonne, le nombre se recalcule seul */
+  column-gap: 16px;
+  max-width: 1300px;    /* le cadre qui empêche la mosaïque de s'étirer à l'infini */
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.galerie-grid img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  break-inside: avoid;   /* empêche une image d'être coupée entre deux colonnes */
+  display: block;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================
+   TARIFS
+   ========================================================== */
+.hero-tarifs {
+  padding: 40px 20px;
+}
+
+.hero-tarifs h2 {
+  text-align: center;
+  font-size: var(--text-xl);
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text);
+  background: var(--clair);
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: var(--text-base);
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: center;
+  font-weight: 600;
+}
+
+th {
+  background: var(--text);
+  color: var(--white);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--creme);
+}
+
+/* ==========================================================
+   CONTACT / COMMANDE
+   ========================================================== */
+.contact {
+  padding: 40px 20px;
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: var(--text-xl);
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 420px;
+  background: var(--text);
+  color: var(--white);
+  font-size: var(--text-base);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  margin: 0 auto;
+}
+
+.contact-container label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.contact-container input[type="text"],
+.contact-container input[type="tel"],
+.contact-container input[type="date"],
+.contact-container textarea,
+.contact-container select {
+  font-family: var(--font-body);
+  padding: 12px 14px;
+  border: 2px solid #d0d0e0;
+  border-radius: var(--radius);
+  font-size: var(--text-base);
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus,
+.contact-container select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.contact-container textarea {
+  min-height: 160px;
+  max-height: 220px;
+}
+
+.contact-container input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+button {
+  background: var(--creme);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text);
+  border: none;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Effets de survol réservés aux vrais pointeurs (souris),
+   jamais aux écrans tactiles où le survol n'a pas de sens */
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    background: var(--gold);
+    color: var(--white);
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+  }
+
+  .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(74, 46, 31, 0.25);
+  }
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--text);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.footer p {
+  color: var(--white);
+  font-size: var(--text-sm);
+}
+
+.footer-links a {
+  color: var(--creme);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <!-- HEAD -->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Douceur d'Abidjan</title>
+    <meta name="description"
+    content="Douceur d'Abidjan, boulangerie-pâtisserie artisanale à Cocody : pains, pâtisseries et gâteaux sur commande. Découvrez nos produits.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+      <div class="nav-container">
+        <nav class="nav-logo">
+          <a href="index.html">DOUCEUR D'ABIDJAN</a>
+        </nav>
+
+        <nav class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#produits">Nos produits</a>
+          <a href="#galerie">Galerie</a>
+          <a href="#tarifs">Nos tarifs</a>
+          <a href="#contact">Commander</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Section : Presentation -->
+      <section class="hero" id="accueil">
+        <h1>DOUCEUR D'ABIDJAN</h1>
+        <h2>Le goût de l'authentique</h2>
+
+        <p>
+          Depuis 2018, Douceur d'Abidjan propose des pains et pâtisseries artisanales,
+          préparés chaque jour avec des ingrédients de qualité.
+          Une boulangerie de quartier qui allie tradition et gourmandise.
+        </p>
+      </section>
+
+      <!-- Section : Nos produits -->
+      <section class="hero-produits" id="produits">
+        <h2>Nos produits</h2>
+        <div class="produits">
+          <article class="card">
+            <h3>Pains artisanaux</h3>
+            <p>Pain complet, baguette tradition, pain de mie maison</p>
+            <span class="badge">Fait maison</span>
+          </article>
+
+          <article class="card">
+            <h3>Pâtisseries</h3>
+            <p>Croissants, éclairs, tartes aux fruits de saison.</p>
+            <span class="badge">Populaire</span>
+          </article>
+
+          <article class="card">
+            <h3>Gâteaux sur commande</h3>
+            <p>Anniversaires, mariages, événements spéciaux.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section : Galerie -->
+      <section class="hero-galerie" id="galerie">
+        <section class="galerie">
+          <h2>Galerie</h2>
+        </section>
+
+        <section class="galerie-grid">
+          <img src="assets/images/pain-complet.jpg" alt="Pain complet">
+          <img src="assets/images/pain-tradition.jpg" alt="Pain tradition">
+          <img src="assets/images/pain-de-mie.jpg" alt="Pain de mie">
+          <img src="assets/images/croissant.jpg" alt="Croissant">
+          <img src="assets/images/eclairs.jpg" alt="Éclairs au chocolat">
+          <img src="assets/images/mariage1.jpg" alt="Gâteau de mariage blanc">
+          <img src="assets/images/mariage2.jpg" alt="Gâteau de mariage rose">
+        </section>
+      </section>
+
+      <!-- Section : Tarifs -->
+      <section class="hero-tarifs" id="tarifs">
+        <h2>Nos tarifs</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Baguette tradition</td>
+              <td>300 FCFA</td>
+            </tr>
+
+            <tr>
+              <td>Croissant</td>
+              <td>500 FCFA</td>
+            </tr>
+
+            <tr>
+              <td>Éclair au chocolat</td>
+              <td>800 FCFA</td>
+            </tr>
+
+            <tr>
+              <td>Gâteaux sur commande</td>
+              <td>À partir de 15 000 FCFA</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section : Contact / Commande -->
+      <section class="contact" id="contact">
+        <h2>Passez commande chez nous<br>Pour tous vos événements</h2>
+
+        <form action="" method="post" class="contact-container">
+
+          <!-- Nom complet -->
+          <div>
+            <label for="nom">Nom complet*</label>
+            <input type="text" name="nom" id="nom" required>
+          </div>
+
+          <!-- Téléphone -->
+          <div>
+            <label for="number">Téléphone*</label>
+            <input type="tel" name="number" id="number" required>
+          </div>
+
+          <!-- Type de commande -->
+          <div>
+            <label for="command">Type de commande</label>
+            <select name="command" id="command">
+              <option value="">-- Choisissez une commande --</option>
+              <option value="retrait">Retrait boutique</option>
+              <option value="gateau">Gâteau sur mesure</option>
+            </select>
+          </div>
+
+          <!-- Date de livraison -->
+          <div>
+            <label for="date">Date de livraison</label>
+            <input type="date" name="date" id="date">
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message">Message</label>
+            <textarea name="message" id="message" rows="6"></textarea>
+          </div>
+
+          <button type="submit">Passez commande</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <p>© 2018 DOUCEUR D'ABIDJAN</p>
+        <p data-quartier="cocody">Cocody, Abidjan</p>
+      </div>
+
+      <div class="footer-links">
+        <p>Tel: <a href="tel:+2250501020304">+225 05 01 02 03 04</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
